@@ -1,0 +1,6 @@
+/* Just reset margins and set font globally */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}

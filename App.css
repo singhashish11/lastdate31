@@ -1,0 +1,155 @@
+/* ===== Global ===== */
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #ffe6f0, #ffd6e8);
+}
+
+/* ===== Container ===== */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+.content {
+  max-width: 900px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  padding: 40px 30px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== Titles ===== */
+.constant-title {
+  font-size: 3rem;
+  color: #ff3366;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 15px rgba(255,51,102,0.4);
+}
+
+.year-title {
+  font-size: 1.6rem;
+  color: #ff4d88;
+  margin-bottom: 30px;
+  font-weight: 500;
+}
+
+/* ===== Typing ===== */
+.typing {
+  font-size: 1.5rem;
+  color: #444;
+  min-height: 50px;
+  margin-bottom: 40px;
+  white-space: pre-line;
+}
+
+/* ===== Photos ===== */
+.photo-carousel {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.photo-slide {
+  flex: 0 0 200px;
+  border-radius: 20px;
+  overflow: hidden;
+  animation: floatY 6s ease-in-out infinite;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ✨ Soft transparent look */
+.photo-slide img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  opacity: 0.7;
+  filter: brightness(0.95);
+  transition: 
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    filter 0.4s ease;
+}
+
+/* ✨ Hover = clear image */
+.photo-slide:hover img {
+  opacity: 1;
+  filter: brightness(1);
+  transform: scale(1.1);
+}
+
+/* ===== Music Button ===== */
+.music-btn {
+  margin-top: 30px;
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #ff4d88, #ff85a2);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 77, 136, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.music-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(255, 77, 136, 0.6);
+}
+
+/* ===== Floating Animation ===== */
+@keyframes floatY {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+  100% { transform: translateY(0); }
+}
+
+/* ===== Background Shapes ===== */
+.background-shapes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: floatShape 30s linear infinite;
+}
+
+.shape1 { width: 200px; height: 200px; background: #ff9ccc; top: 10%; left: 15%; }
+.shape2 { width: 300px; height: 300px; background: #ff66b3; top: 50%; left: 70%; }
+.shape3 { width: 150px; height: 150px; background: #ffb3d9; top: 75%; left: 25%; }
+.shape4 { width: 250px; height: 250px; background: #ff3399; top: 20%; left: 50%; }
+
+@keyframes floatShape {
+  0% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-60px) rotate(180deg); }
+  100% { transform: translateY(0) rotate(360deg); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .constant-title { font-size: 2.2rem; }
+  .year-title { font-size: 1.3rem; }
+  .typing { font-size: 1.2rem; }
+  .photo-slide { flex: 0 0 45%; }
+}
+
+@media (max-width: 480px) {
+  .photo-slide { flex: 0 0 90%; }
+}
